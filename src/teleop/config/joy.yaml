@@ -1,0 +1,36 @@
+# IMPORTANT: The topic name to publish the message on.
+topic: "/vehicle_control"
+
+# Define mappings from joystick axes to message fields
+axis_mappings:
+  - axis: 0  # Left stick horizontal axis
+    target: steering # Maps to the 'steering' field in VehicleCommand.msg
+    scale: 1.0 # Multiplies the axis value by this factor. Invert with -1.0.
+    offset: 0.0
+
+  - axis: 5  # Right trigger axis (RT on Xbox controller)
+    target: throttle # Maps to the 'throttle' field
+    # Triggers often report 1.0 (released) to -1.0 (pressed).
+    # This scale/offset normalizes it to the 0.0 to 1.0 range.
+    scale: -0.5
+    offset: 0.5
+
+  - axis: 2  # Left trigger axis (LT on Xbox controller)
+    target: brake # Maps to the 'brake' field
+    # Same normalization as the throttle trigger.
+    scale: -0.5
+    offset: 0.5
+
+# Define mappings from joystick buttons to message fields
+button_mappings:
+  - button: 0 # 'A' button on Xbox controller
+    target: longswitch # Maps to the 'longswitch' field
+    # When the button is pressed, it will publish the value 1.
+    # NOTE: joy_teleop does not have a built-in "toggle" function.
+    # It will publish 1 when pressed and 0 when released.
+    # If you need true toggle logic, the custom Python script is better.
+    value: 1 
+
+  - button: 1 # 'B' button on Xbox controller
+    target: latswitch # Maps to the 'latswitch' field
+    value: 1

@@ -1,0 +1,12 @@
+# ROS 2 build directories
+build/
+install/
+log/
+
+# Ignore Python artifacts
+__pycache__/
+*.pyc
+
+# Ignore common temporary files
+*~
+*.swp
