@@ -16,7 +16,7 @@ find_package(vehiclecontrol REQUIRED)
 find_package(wheelspeed REQUIRED)
 
 add_executable(dbw_interface_node scripts/dbw_interface_node.cpp)
-ament_target_dependencies(dbw_interface_node rclcpp vehiclecontrol feedback)
+ament_target_dependencies(dbw_interface_node rclcpp vehiclecontrol wheelspeed)
 
 install(
   TARGETS
@@ -31,8 +31,8 @@ install(PROGRAMS
   scripts/throttlecan.py
   scripts/steering.py
 
-  scripts/velocity_publisher_node.py
-  scripts/imu_publisher.py
+  #scripts/velocity_publisher_node.py
+  #scripts/imu_publisher.py
   
 
   scripts/dbw_interface_node.cpp

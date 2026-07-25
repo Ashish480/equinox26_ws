@@ -1,6 +1,6 @@
 #include "rclcpp/rclcpp.hpp"
 #include "vehiclecontrol/msg/control.hpp" // Your custom command message
-#include "feedback/msg/velocity.hpp"       // Your custom feedback message
+#include "wheelspeed/msg/velocity.hpp"       // Your custom wheelspeed message
 
 #include <string>
 #include <vector>
@@ -34,7 +34,7 @@ public:
             "/vehicle_control", 10,
             std::bind(&DBWInterfaceNode::control_callback, this, std::placeholders::_1));
 
-        velocity_publisher_ = this->create_publisher<feedback::msg::Velocity>("/vehicleSpeed", 10);
+        velocity_publisher_ = this->create_publisher<wheelspeed::msg::Velocity>("/vehicleSpeed", 10);
 
         // --- Create a timer to continuously read from the CAN bus ---
         can_read_timer_ = this->create_wall_timer(
@@ -54,7 +54,7 @@ public:
 private:
     // --- ROS 2 Members ---
     rclcpp::Subscription<vehiclecontrol::msg::Control>::SharedPtr control_subscriber_;
-    rclcpp::Publisher<feedback::msg::Velocity>::SharedPtr velocity_publisher_;
+    rclcpp::Publisher<wheelspeed::msg::Velocity>::SharedPtr velocity_publisher_;
     rclcpp::TimerBase::SharedPtr can_read_timer_;
     int can_socket_ = -1;
 
@@ -103,13 +103,13 @@ private:
 
         // --- Process the received CAN frame ---
         if (frame.can_id == DBW_STATUS_CAN_ID && frame.can_dlc >= 4) {
-            float motor_rpm_feedback;
+            float motor_rpm_wheelspeed;
             // Use memcpy to safely copy the bytes into a float
-            std::memcpy(&motor_rpm_feedback, frame.data, sizeof(float));
+            std::memcpy(&motor_rpm_wheelspeed, frame.data, sizeof(float));
 
             // Create a Velocity message to publish
-            auto velocity_msg = feedback::msg::Velocity();
-            velocity_msg.vehicle_velocity = motor_rpm_feedback; // For now, we put Motor RPM here
+            auto velocity_msg = wheelspeed::msg::Velocity();
+            velocity_msg.vehicle_velocity = motor_rpm_wheelspeed; // For now, we put Motor RPM here
             // The rest are 0.0 by default from your message definition
             
             // Here you would add the logic to convert motor RPM to vehicle_velocity
